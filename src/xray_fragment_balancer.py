@@ -15,6 +15,8 @@ from fragment_settings import (
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
+FRAGMENT_MIN_XRAY_VERSION = "26.6.22"
+
 def build_finalmask() -> Dict:
     tcp_masks = [{
         "type": "fragment",
@@ -161,6 +163,7 @@ class ConfigToXrayFragment:
             return
 
         final_config = xray_template.get_xray_template("👽 Anonymous Multi Balanced + Fragment")
+        final_config["version"] = {"min": FRAGMENT_MIN_XRAY_VERSION}
         temp_outbounds = []
         
         for line in lines:
