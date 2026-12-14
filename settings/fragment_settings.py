@@ -14,9 +14,9 @@ FRAGMENT_ENABLED = True
 # max_split: maximum number of splits. 0 means no extra limit.
 FRAGMENT_STAGE_1 = {
     "packets": "tlshello",
-    "lengths": [0,80,1],
+    "lengths": ["6","99","16-24","32-64"],
     "delays": ["0"],
-    "max_split": "0"
+    "max_split": "8"
 }
 
 # Set to True to also apply a second Fragment stage on top of the first one
@@ -28,9 +28,9 @@ FRAGMENT_STAGE_2_ENABLED = True
 # regardless of its content, further breaking up Stage 1's output.
 FRAGMENT_STAGE_2 = {
     "packets": "1-1",
-    "lengths": [50,1],
-    "delays": ["3"],
-    "max_split": "40"
+    "lengths": ["130-146","28-48"],
+    "delays": ["1-2"],
+    "max_split": "4"
 }
 
 # TLS fingerprint to force on every TLS/XTLS config when Fragment is enabled.
