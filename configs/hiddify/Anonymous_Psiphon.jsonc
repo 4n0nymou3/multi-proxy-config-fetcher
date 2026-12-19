@@ -1,0 +1,86 @@
+//profile-title: base64:QW5vbnltb3VzIFBzaXBob24=
+//profile-update-interval: 1
+//subscription-userinfo: upload=0; download=0; total=10737418240000000; expire=2546249531
+//support-url: https://t.me/An0nymou3Bot
+//profile-web-page-url: https://github.com/4n0nymou3
+
+[
+  {
+    "type": "psiphon",
+    "tag": "Psiphon-Auto"
+  },
+  {
+    "type": "psiphon",
+    "tag": "Psiphon-US",
+    "egress_region": "US"
+  },
+  {
+    "type": "psiphon",
+    "tag": "Psiphon-DE",
+    "egress_region": "DE"
+  },
+  {
+    "type": "psiphon",
+    "tag": "Psiphon-GB",
+    "egress_region": "GB"
+  },
+  {
+    "type": "psiphon",
+    "tag": "Psiphon-Direct",
+    "protocol_mode": "direct"
+  },
+  {
+    "type": "psiphon",
+    "tag": "Psiphon-CDN-All",
+    "protocol_mode": "cdn",
+    "scanner": {
+      "enabled": true,
+      "sets": [
+        "legacy-android-overrides",
+        "curated-fronting",
+        "psiphon-akamai",
+        "fastly",
+        "psiphon-bunny",
+        "cloudflare",
+        "cloudfront",
+        "vercel",
+        "github",
+        "google"
+      ],
+      "candidates": 2,
+      "search_timeout": "1m"
+    }
+  },
+  {
+    "type": "psiphon",
+    "tag": "Psiphon-CDN-Cloudflare-CloudFront",
+    "protocol_mode": "cdn",
+    "scanner": {
+      "enabled": true,
+      "sets": [
+        "cloudflare",
+        "cloudfront"
+      ],
+      "candidates": 2,
+      "search_timeout": "1m"
+    }
+  },
+  {
+    "type": "psiphon",
+    "tag": "Psiphon-Conduit-Public",
+    "protocol_mode": "inproxy"
+  },
+  {
+    "type": "psiphon",
+    "tag": "Psiphon-Beast-Deep-Search",
+    "scanner": {
+      "enabled": true,
+      "search_timeout": "-1s"
+    }
+  },
+  {
+    "type": "psiphon",
+    "tag": "Psiphon-Hiddify-Embedded-Config",
+    "config": "hiddify"
+  }
+]
