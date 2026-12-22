@@ -92,7 +92,6 @@ class SecurityFilter:
             server = sb_outbound.get('server')
             server_port = sb_outbound.get('server_port')
             uuid = sb_outbound.get('uuid')
-            alter_id = sb_outbound.get('alter_id', 0)
             security = sb_outbound.get('security', 'auto')
             
             if not all([server, server_port, uuid]):
@@ -102,20 +101,11 @@ class SecurityFilter:
                 "tag": tag,
                 "protocol": "vmess",
                 "settings": {
-                    "vnext": [
-                        {
-                            "address": server,
-                            "port": int(server_port),
-                            "users": [
-                                {
-                                    "id": uuid,
-                                    "alterId": int(alter_id),
-                                    "security": security,
-                                    "level": 8
-                                }
-                            ]
-                        }
-                    ]
+                    "address": server,
+                    "port": int(server_port),
+                    "id": uuid,
+                    "security": security,
+                    "level": 8
                 },
                 "streamSettings": transport_builder.build_xray_settings(self.extract_flat_data(sb_outbound))
             }
@@ -139,20 +129,12 @@ class SecurityFilter:
                 "tag": tag,
                 "protocol": "vless",
                 "settings": {
-                    "vnext": [
-                        {
-                            "address": server,
-                            "port": int(server_port),
-                            "users": [
-                                {
-                                    "id": uuid,
-                                    "flow": flow,
-                                    "encryption": "none",
-                                    "level": 8
-                                }
-                            ]
-                        }
-                    ]
+                    "address": server,
+                    "port": int(server_port),
+                    "id": uuid,
+                    "flow": flow,
+                    "encryption": "none",
+                    "level": 8
                 },
                 "streamSettings": transport_builder.build_xray_settings(self.extract_flat_data(sb_outbound))
             }
@@ -175,14 +157,10 @@ class SecurityFilter:
                 "tag": tag,
                 "protocol": "trojan",
                 "settings": {
-                    "servers": [
-                        {
-                            "address": server,
-                            "port": int(server_port),
-                            "password": password,
-                            "level": 8
-                        }
-                    ]
+                    "address": server,
+                    "port": int(server_port),
+                    "password": password,
+                    "level": 8
                 },
                 "streamSettings": transport_builder.build_xray_settings(self.extract_flat_data(sb_outbound))
             }
@@ -206,15 +184,11 @@ class SecurityFilter:
                 "tag": tag,
                 "protocol": "shadowsocks",
                 "settings": {
-                    "servers": [
-                        {
-                            "address": server,
-                            "port": int(server_port),
-                            "method": method,
-                            "password": password,
-                            "level": 8
-                        }
-                    ]
+                    "address": server,
+                    "port": int(server_port),
+                    "method": method,
+                    "password": password,
+                    "level": 8
                 },
                 "streamSettings": {
                     "network": "tcp"
@@ -260,7 +234,7 @@ class SecurityFilter:
             with open(self.xray_output_file, 'w', encoding='utf-8') as f:
                 json.dump(xray_config, f, indent=2, ensure_ascii=False)
             
-            logger.info(f"Successfully converted {len(xray_outbounds) - 3} secure configs to Xray format: {self.xray_output_file}")
+            logger.info(f"Successfully converted {len(xray_outbounds) - 2} secure configs to Xray format: {self.xray_output_file}")
             return True
             
         except Exception as e:
