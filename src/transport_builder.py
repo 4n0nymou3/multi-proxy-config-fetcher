@@ -107,7 +107,7 @@ def build_xray_settings(data: Dict) -> Dict:
         if net_type == 'ws':
             stream_settings["wsSettings"] = {
                 "path": data.get('path', '/'),
-                "headers": {"Host": data.get('host', address)}
+                "host": data.get('host', address)
             }
         elif net_type == 'grpc':
             stream_settings["grpcSettings"] = {
@@ -163,6 +163,8 @@ def build_xray_settings(data: Dict) -> Dict:
                 "fingerprint": sanitize_fingerprint(data.get('fp')),
                 "alpn": data.get('alpn', '').split(',') if data.get('alpn') else ["h2", "http/1.1"]
             }
+            if net_type == 'ws':
+                stream_settings["tlsSettings"]["alpn"] = ["http/1.1"]
             
     except Exception as e:
         logger.warning(f"Error building Xray settings: {e}")
