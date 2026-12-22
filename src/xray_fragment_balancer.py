@@ -65,20 +65,11 @@ class ConfigToXrayFragment:
         outbound = {
             "protocol": "vmess",
             "settings": {
-                "vnext": [
-                    {
-                        "address": data.get('add'),
-                        "port": int(data.get('port')),
-                        "users": [
-                            {
-                                "id": data.get('id'),
-                                "alterId": int(data.get('aid', 0)),
-                                "security": data.get('scy', 'auto'),
-                                "level": 8
-                            }
-                        ]
-                    }
-                ]
+                "address": data.get('add'),
+                "port": int(data.get('port')),
+                "id": data.get('id'),
+                "security": data.get('scy', 'auto'),
+                "level": 8
             },
             "streamSettings": apply_fragment(transport_builder.build_xray_settings(data))
         }
@@ -92,20 +83,12 @@ class ConfigToXrayFragment:
         outbound = {
             "protocol": "vless",
             "settings": {
-                "vnext": [
-                    {
-                        "address": data['address'],
-                        "port": data['port'],
-                        "users": [
-                            {
-                                "id": data['uuid'],
-                                "flow": data.get('flow', ''),
-                                "encryption": "none",
-                                "level": 8
-                            }
-                        ]
-                    }
-                ]
+                "address": data['address'],
+                "port": data['port'],
+                "id": data['uuid'],
+                "flow": data.get('flow', ''),
+                "encryption": "none",
+                "level": 8
             },
             "streamSettings": apply_fragment(stream_settings)
         }
@@ -119,14 +102,10 @@ class ConfigToXrayFragment:
         outbound = {
             "protocol": "trojan",
             "settings": {
-                "servers": [
-                    {
-                        "address": data['address'],
-                        "port": data['port'],
-                        "password": data['password'],
-                        "level": 8
-                    }
-                ]
+                "address": data['address'],
+                "port": data['port'],
+                "password": data['password'],
+                "level": 8
             },
             "streamSettings": apply_fragment(stream_settings)
         }
@@ -136,15 +115,11 @@ class ConfigToXrayFragment:
         return {
             "protocol": "shadowsocks",
             "settings": {
-                "servers": [
-                    {
-                        "address": data['address'],
-                        "port": data['port'],
-                        "method": data['method'],
-                        "password": data['password'],
-                        "level": 8
-                    }
-                ]
+                "address": data['address'],
+                "port": data['port'],
+                "method": data['method'],
+                "password": data['password'],
+                "level": 8
             },
             "streamSettings": apply_fragment({
                 "network": "tcp"
@@ -211,7 +186,7 @@ class ConfigToXrayFragment:
             os.makedirs(os.path.dirname(self.output_file) or '.', exist_ok=True)
             with open(self.output_file, 'w', encoding='utf-8') as f:
                 json.dump(final_config, f, indent=2, ensure_ascii=False)
-            logger.info(f"Successfully converted {len(temp_outbounds) - 3} configs to {self.output_file}")
+            logger.info(f"Successfully converted {len(temp_outbounds) - 2} configs to {self.output_file}")
         except Exception as e:
             logger.error(f"Failed to write output file: {e}")
 
