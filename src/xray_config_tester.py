@@ -60,15 +60,10 @@ class XrayBatchTester:
                 outbound = {
                     "protocol": "vmess",
                     "settings": {
-                        "vnext": [{
-                            "address": data.get('add'),
-                            "port": int(data.get('port')),
-                            "users": [{
-                                "id": data.get('id'),
-                                "alterId": int(data.get('aid', 0)),
-                                "security": data.get('scy', 'auto')
-                            }]
-                        }]
+                        "address": data.get('add'),
+                        "port": int(data.get('port')),
+                        "id": data.get('id'),
+                        "security": data.get('scy', 'auto')
                     },
                     "streamSettings": transport_builder.build_xray_settings(data)
                 }
@@ -80,15 +75,11 @@ class XrayBatchTester:
                 outbound = {
                     "protocol": "vless",
                     "settings": {
-                        "vnext": [{
-                            "address": data['address'],
-                            "port": data['port'],
-                            "users": [{
-                                "id": data['uuid'],
-                                "encryption": "none",
-                                "flow": data.get('flow', '')
-                            }]
-                        }]
+                        "address": data['address'],
+                        "port": data['port'],
+                        "id": data['uuid'],
+                        "encryption": "none",
+                        "flow": data.get('flow', '')
                     },
                     "streamSettings": transport_builder.build_xray_settings(data)
                 }
@@ -100,11 +91,9 @@ class XrayBatchTester:
                 outbound = {
                     "protocol": "trojan",
                     "settings": {
-                        "servers": [{
-                            "address": data['address'],
-                            "port": data['port'],
-                            "password": data['password']
-                        }]
+                        "address": data['address'],
+                        "port": data['port'],
+                        "password": data['password']
                     },
                     "streamSettings": transport_builder.build_xray_settings(data)
                 }
@@ -116,12 +105,10 @@ class XrayBatchTester:
                 outbound = {
                     "protocol": "shadowsocks",
                     "settings": {
-                        "servers": [{
-                            "address": data['address'],
-                            "port": data['port'],
-                            "method": data['method'],
-                            "password": data['password']
-                        }]
+                        "address": data['address'],
+                        "port": data['port'],
+                        "method": data['method'],
+                        "password": data['password']
                     }
                 }
 
@@ -433,6 +420,11 @@ def main():
 
     tester = ParallelXrayTester(max_workers=max_workers, timeout=timeout, test_urls=test_urls, rounds=rounds, batch_size=batch_size)
     working = tester.test_all(configs)
+
+    supported = tester.tester.is_supported_protocol
+    if any(supported(cfg) for cfg in configs) and not any(supported(cfg) for cfg in working):
+        logger.error("Every Xray-testable config failed, which points to a core or network problem")
+        working = []
 
     os.makedirs(os.path.dirname(output_file) or '.', exist_ok=True)
 
