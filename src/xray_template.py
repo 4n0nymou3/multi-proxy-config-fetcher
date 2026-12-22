@@ -141,7 +141,6 @@ def get_xray_template(remarks: str) -> Dict:
 
 def get_utility_outbounds() -> list:
     return [
-        {"protocol": "freedom", "settings": {"domainStrategy": "UseIP"}, "tag": "direct"},
-        {"protocol": "blackhole", "settings": {"response": {"type": "http"}}, "tag": "block"},
+        {"protocol": "freedom", "streamSettings": {"sockopt": {"domainStrategy": "UseIP"}}, "tag": "direct"},
         {"protocol": "dns", "settings": {"rules": [{"action": "hijack"}]}, "tag": "dns-out"}
     ]
