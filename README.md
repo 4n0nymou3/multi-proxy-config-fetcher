@@ -200,7 +200,8 @@ LOCATION_APIS = [
     'api.iplocation.net',
     'freeipapi.com',
     'ip-api.com',
-    'ipapi.co'
+    'ipapi.co',
+    'api.ip2location.io'
 ]
 ```
 
@@ -317,6 +318,7 @@ The system supports multiple free geolocation APIs with automatic fallback:
 2. **freeipapi.com** - 60 req/min, very fast
 3. **ip-api.com** - 45 req/min, reliable
 4. **ipapi.co** - 1000 req/day
+5. **api.ip2location.io** - 1,000 req/day keyless (or 50,000 req/month with optional `IP2LOCATION_API_KEY` env var)
 
 ### Smart Detection
 

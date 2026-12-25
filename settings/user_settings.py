@@ -174,10 +174,12 @@ SINGBOX_TESTER_BATCH_SIZE = 200
 # 3. ipapi.co - 1000 requests/day (~30k/month), good accuracy
 # 4. ipwhois.app - 10000 requests/month, decent speed
 # 5. api.iplocation.net - unlimited, fast, accurate
+# 6. api.ip2location.io - 1,000 requests/day keyless, or 50,000/month with optional IP2LOCATION_API_KEY env var
 #
 LOCATION_APIS = [
     'api.iplocation.net',
     'freeipapi.com',
     'ip-api.com',
-    'ipapi.co'
+    'ipapi.co',
+    'api.ip2location.io'
 ]

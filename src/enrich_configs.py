@@ -33,6 +33,7 @@ class ConfigEnricher:
         self.previous_locations: Dict[str, Tuple[str, str]] = {}
         self.location_apis = self._initialize_apis()
         self.successful_patterns: Dict[str, str] = {}
+        self.ip2location_api_key = os.getenv('IP2LOCATION_API_KEY', '').strip()
         self.session = requests.Session()
         self.session.headers.update(self.headers)
         self.consecutive_failures: Dict[str, int] = {}
@@ -167,9 +168,13 @@ class ConfigEnricher:
     def _test_url(self, url: str, retries: int = 2) -> Tuple[Optional[dict], Optional[float]]:
         for attempt in range(retries):
             try:
+                req_headers = None
+                if self.ip2location_api_key and 'api.ip2location.io' in url:
+                    req_headers = {'Authorization': f'Bearer {self.ip2location_api_key}'}
                 response = self.session.get(
-                    url, 
-                    timeout=5, 
+                    url,
+                    headers=req_headers,
+                    timeout=5,
                     allow_redirects=True
                 )
 
