@@ -9,6 +9,9 @@
     "cache_file": {
       "enabled": true,
       "store_warp_config": true
+    },
+    "unified_delay": {
+      "enabled": true
     }
   },
   "endpoints": [
@@ -18,11 +21,15 @@
       "mode": "auto",
       "masque": {
         "enabled": true,
-        "vhttp": "auto"
+        "vhttp": "h3"
       },
       "scanner": {
         "enabled": true,
-        "search_noise": true
+        "search_noise": true,
+        "max_rtt": "300ms",
+        "timeout": "1s",
+        "count": 256,
+        "concurrency": 16
       }
     }
   ],
