@@ -9,9 +9,6 @@
     "cache_file": {
       "enabled": true,
       "store_warp_config": true
-    },
-    "unified_delay": {
-      "enabled": true
     }
   },
   "endpoints": [
@@ -19,6 +16,14 @@
       "type": "warp",
       "tag": "warp",
       "mode": "auto",
+      "noise": {
+        "fake_packet": {
+          "enabled": true,
+          "mode": "quic",
+          "count": "2-4",
+          "delay": "10-30"
+        }
+      },
       "masque": {
         "enabled": true,
         "vhttp": "h3"
@@ -26,10 +31,24 @@
       "scanner": {
         "enabled": true,
         "search_noise": true,
+        "noise_presets": [
+          "tgju",
+          "speedtest",
+          "dns-google",
+          "dns-cloudflare",
+          "dns-www-cloudflare",
+          "quic",
+          "quic-mimic",
+          "xray-random",
+          "sip",
+          "stun"
+        ],
         "max_rtt": "300ms",
         "timeout": "1s",
         "count": 256,
-        "concurrency": 16
+        "concurrency": 32,
+        "search_timeout": "5m",
+        "enough": 8
       }
     }
   ],
