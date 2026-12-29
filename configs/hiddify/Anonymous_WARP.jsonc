@@ -8,13 +8,15 @@
   "experimental": {
     "cache_file": {
       "enabled": true,
-      "store_warp_config": true
+      "store_warp_config": true,
+      "store_masque_config": true
     }
   },
   "endpoints": [
     {
       "type": "warp",
       "tag": "warp-auto",
+      "unique_identifier": "anonymous-warp-auto",
       "mode": "auto",
       "noise": {
         "fake_packet": {
@@ -36,23 +38,17 @@
         "enabled": true,
         "search_noise": true,
         "noise_presets": [
-          "quic",
-          "quic-mimic",
-          "dns-cloudflare",
-          "dns-google",
-          "dns-www-cloudflare",
           "xray-random",
+          "dns-google",
+          "dns-cloudflare",
+          "dns-www-cloudflare",
+          "quic-mimic",
           "sip",
           "stun",
           "tgju",
           "speedtest"
         ],
-        "max_rtt": "250ms",
-        "timeout": "1s",
-        "count": 160,
-        "concurrency": 28,
-        "search_timeout": "2m30s",
-        "enough": 5
+        "mode": "stealth"
       }
     }
   ],
