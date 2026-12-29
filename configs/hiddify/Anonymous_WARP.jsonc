@@ -8,7 +8,8 @@
   "experimental": {
     "cache_file": {
       "enabled": true,
-      "store_warp_config": true
+      "store_warp_config": true,
+      "store_masque_config": true
     }
   },
   "endpoints": [
@@ -30,12 +31,14 @@
         "vhttp": "auto",
         "server_name": "consumer-masque.cloudflareclient.com",
         "server_names": [
+          "consumer-masque.cloudflareclient.com",
           "*.tgju.org",
           "*.speedtest.net",
-          "none"
+          "*.cloudflare.com",
+          "*.cloudflareclient.com"
         ],
         "tls": {
-          "fragment": true
+          "disable_sni": true
         },
         "opener": "auto",
         "data_check": {
