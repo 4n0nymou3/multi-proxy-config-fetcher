@@ -10,10 +10,58 @@
       "enabled": true
     }
   },
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "reg-decoy §hide§",
+      "finalmask": {
+        "tcp": [
+          {
+            "type": "decoy222",
+            "settings": {
+              "mode": "tgju.org"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "reg-mirage §hide§",
+      "finalmask": {
+        "tcp": [
+          {
+            "type": "merge",
+            "settings": {
+              "times": 100,
+              "delayMs": 30,
+              "maxBytes": 16384
+            }
+          },
+          {
+            "type": "mirage",
+            "settings": {
+              "offset": 5,
+              "layout": "separate"
+            }
+          },
+          {
+            "type": "oob",
+            "settings": {
+              "bytes": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
   "endpoints": [
     {
       "type": "warp",
-      "tag": "warp-auto",
+      "tag": "WARP 1 Auto",
       "unique_identifier": "anonymous-warp-auto",
       "mode": "auto",
       "noise": {
@@ -31,9 +79,227 @@
         "enabled": true,
         "search_noise": true
       }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP 2 WireGuard Noise Mask",
+      "unique_identifier": "anonymous-warp-wgmask",
+      "mode": "wg",
+      "scanner": {
+        "enabled": true
+      },
+      "finalmask": {
+        "udp": [
+          {
+            "type": "noise",
+            "settings": {
+              "reset": "30-60",
+              "noise": [
+                {
+                  "type": "exp",
+                  "packet": "<b 0x123401000001000000000000076578616d706c6503636f6d0000010001>",
+                  "delay": "0"
+                },
+                {
+                  "rand": "40-70",
+                  "randRange": "0-255",
+                  "delay": "0"
+                },
+                {
+                  "rand": "40-70",
+                  "randRange": "0-255",
+                  "delay": "0"
+                },
+                {
+                  "rand": "40-70",
+                  "randRange": "0-255",
+                  "delay": "0"
+                },
+                {
+                  "rand": "40-70",
+                  "randRange": "0-255",
+                  "delay": "0"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP 3 MASQUE H3 SNI",
+      "unique_identifier": "anonymous-warp-sni",
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_names": [
+          "*.tgju.org",
+          "*.speedtest.net",
+          "*.cloudflare.com",
+          "*.cloudflareclient.com"
+        ],
+        "tls": {
+          "disable_sni": true
+        }
+      },
+      "scanner": {
+        "enabled": true,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP 4 MASQUE H2 Frag",
+      "unique_identifier": "anonymous-warp-h2",
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2"
+      },
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "search_timeout": "61s"
+      },
+      "finalmask": {
+        "tcp": [
+          {
+            "type": "merge",
+            "settings": {
+              "times": 100,
+              "delayMs": 30,
+              "maxBytes": 16384
+            }
+          },
+          {
+            "type": "fragment",
+            "settings": {
+              "packets": "tlshello",
+              "lengths": [
+                "6",
+                "99",
+                "32-64"
+              ],
+              "delays": [
+                "0"
+              ],
+              "maxSplit": "8"
+            }
+          },
+          {
+            "type": "fragment",
+            "settings": {
+              "packets": "1-1",
+              "lengths": [
+                "110-140",
+                "35-55"
+              ],
+              "delays": [
+                "1-2"
+              ],
+              "maxSplit": "4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP 5 MASQUE H2 Decoy",
+      "unique_identifier": "anonymous-warp-decoy",
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2"
+      },
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "search_timeout": "62s"
+      },
+      "finalmask": {
+        "tcp": [
+          {
+            "type": "decoy222",
+            "settings": {
+              "mode": "tgju.org"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP 6 MASQUE H2 Mirage OOB",
+      "unique_identifier": "anonymous-warp-mirage",
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2"
+      },
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "search_timeout": "63s"
+      },
+      "finalmask": {
+        "tcp": [
+          {
+            "type": "merge",
+            "settings": {
+              "times": 100,
+              "delayMs": 30,
+              "maxBytes": 16384
+            }
+          },
+          {
+            "type": "mirage",
+            "settings": {
+              "offset": 5,
+              "layout": "separate"
+            }
+          },
+          {
+            "type": "oob",
+            "settings": {
+              "bytes": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP 7 MASQUE H2 Decoy TTL8",
+      "unique_identifier": "anonymous-warp-decoy-ttl",
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2"
+      },
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "search_timeout": "59s"
+      },
+      "finalmask": {
+        "tcp": [
+          {
+            "type": "decoy222",
+            "settings": {
+              "mode": "8.tgju.org"
+            }
+          }
+        ]
+      }
     }
   ],
   "route": {
-    "final": "warp-auto"
+    "final": "WARP 1 Auto"
   }
 }
