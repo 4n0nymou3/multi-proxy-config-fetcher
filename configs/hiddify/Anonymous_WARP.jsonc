@@ -49,7 +49,6 @@
             "type": "oob",
             "settings": {
               "bytes": [
-                0,
                 0
               ]
             }
@@ -265,7 +264,6 @@
             "type": "oob",
             "settings": {
               "bytes": [
-                0,
                 0
               ]
             }
@@ -293,6 +291,58 @@
             "type": "decoy222",
             "settings": {
               "mode": "8.tgju.org"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP 8 MASQUE H2 SNIFrag",
+      "unique_identifier": "anonymous-warp-snifrag",
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2"
+      },
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "search_timeout": "64s"
+      },
+      "finalmask": {
+        "tcp": [
+          {
+            "type": "sni-fragment",
+            "settings": {
+              "length": "1-5",
+              "delay": "2-8",
+              "maxDelay": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP 9 MASQUE H2 Ghost",
+      "unique_identifier": "anonymous-warp-ghost",
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2"
+      },
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "search_timeout": "65s"
+      },
+      "finalmask": {
+        "tcp": [
+          {
+            "type": "ghost",
+            "settings": {
+              "sni": "tgju.org"
             }
           }
         ]
